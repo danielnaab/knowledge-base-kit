@@ -1,0 +1,60 @@
+# GitHub CI for knowledge-base-kit: the checks AGENTS.md's Verify step names, each as its own job. Public
+# repository: no secrets; the job token reads only. (Forgejo runs tuteur's own workflows, .forgejo/workflows/.)
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flake-check:
+    name: flake-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      # the tools, tuteur.nix's contract test, and the kit's own docs (checks.<system>.kb)
+      - run: nix flake check --print-build-logs
+
+  patterns:
+    name: patterns
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
+      # flake.lock committed, each pattern at a release tag, tuteur's workflows current, the flake evaluates
+      - run: nix run .#tuteur -- ci check
+
+  python:
+    name: python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv run ruff check src tests
+      # dogfood: the checker on the kit's own docs
+      - run: uv run link-validator
+      - run: uv run kb-linter
+      - run: uv run backlink-scanner
