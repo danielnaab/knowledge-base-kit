@@ -5,7 +5,7 @@
   inputs.self.submodules = true;
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    tuteur = { url = "github:danielnaab/tuteur/v0.6.0"; inputs.nixpkgs.follows = "nixpkgs"; };
+    tuteur = { url = "github:danielnaab/tuteur/v0.6.1"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
 
   outputs = { self, tuteur, ... }@inputs:
