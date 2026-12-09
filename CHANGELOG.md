@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+- **The kit's own flake is on tuteur v0.6.1** (was v0.6.0), which fixes the weekly `tuteur-upgrade` job when tuteur's
+  own pin moves. `tuteur.nix`, the tools and the check are unchanged: nothing to do for a consumer.
+
 ## v3.0.3 - 2026-12-09
 
 ### Changed
