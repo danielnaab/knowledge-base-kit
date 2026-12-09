@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Changed
+- **The kit's own flake is on nixos-26.05** (was nixos-25.05, past end of life). tuteur's nixpkgs follows it.
+- **The kit's Nix checks run on Python 3.11**, the version `.python-version` names and CI's python job runs (they
+  ran on nixpkgs' `python3`, 3.12). A new check, `checks.<system>.python-version`, fails when `.python-version`
+  and the flake's Python disagree.
+- **`nix develop` gives a dev shell** with uv, Python 3.11, ruff and the kit's tools, for AGENTS.md's Verify step;
+  uv uses the shell's Python and doesn't download one.
+- `tuteur.nix` takes an optional `python` (default `pkgs.python3`). A consumer's tools and check are unchanged.
+
 ## v3.0.1 - 2026-11-27
 
 ### Changed
