@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+- **The kit's own flake is on tuteur v0.6.0** (was v0.3.0); tuteur rewrote `.patterns/README.md`. The kit's own nixpkgs
+  (nixos-26.05), which tuteur follows, is unchanged, so its tools are too. `tuteur.nix`, the tools, the check and the
+  docs consumers read are unchanged: nothing to do for a consumer.
+
 ## v3.0.2 - 2026-12-08
 
 ### Changed

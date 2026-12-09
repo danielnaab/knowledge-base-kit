@@ -29,16 +29,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795828969,
-        "narHash": "sha256-ePfWqAJb98lVI6WO4ywJ5b3ju1wromdAz9gRyc1MQww=",
+        "lastModified": 1796795988,
+        "narHash": "sha256-EKyRd+AEchzpDsLJeCrP393U0Y+4RqGk9QeeYbqFCKQ=",
         "owner": "danielnaab",
         "repo": "tuteur",
-        "rev": "c39490ffcbb200986bb09819ec0f4395d1ac2b2b",
+        "rev": "cf3d76735333454e47f48f0288483098da8d3df9",
         "type": "github"
       },
       "original": {
         "owner": "danielnaab",
-        "ref": "v0.3.0",
+        "ref": "v0.6.0",
         "repo": "tuteur",
         "type": "github"
       }
