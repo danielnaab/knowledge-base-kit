@@ -4,8 +4,11 @@
 
 ### Changed
 - **The kit's own flake is on tuteur v0.6.0** (was v0.3.0); tuteur rewrote `.patterns/README.md`. The kit's own nixpkgs
-  (nixos-26.05), which tuteur follows, is unchanged, so its tools are too. `tuteur.nix`, the tools, the check and the
-  docs consumers read are unchanged: nothing to do for a consumer.
+  (nixos-26.05), which tuteur follows, is unchanged, so its tools are too. `tuteur.nix`, the tools and the check are
+  unchanged: nothing to do for a consumer.
+- **README and the Manage KB dependencies playbook pin tuteur v0.6.0** in their `tuteur add` and `flake.nix`
+  examples (were v0.1.0, from before tuteur dropped graft's names in 0.3.0). The kit still needs tuteur 0.1.0 or
+  later: every 0.x reads its `tuteur.nix` (provider/3, with `pattern`), as `docs/tools.md` and `tuteur.nix` say.
 
 ## v3.0.2 - 2026-12-08
 

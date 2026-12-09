@@ -9,18 +9,18 @@ Guidance for knowledge bases that import or depend on others.
 
 Take it as a pattern: the dependency's repository, as a git submodule at a release tag under
 `.patterns/<name>/`. Every clone, worktree and agent reads the same text at the same tag. See
-[tuteur](https://github.com/danielnaab/tuteur) (0.1.0 or later; graft's successor, which named a pattern a
-*scion* and the folder `scions/`); in short:
+[tuteur](https://github.com/danielnaab/tuteur) (graft's successor, which named a pattern a *scion* and
+the folder `scions/`); in short, here with tuteur v0.6.0 (knowledge-base-kit needs 0.1.0 or later):
 
 ```bash
-nix run github:danielnaab/tuteur/v0.1.0 -- add https://github.com/danielnaab/knowledge-base-kit
+nix run github:danielnaab/tuteur/v0.6.0 -- add https://github.com/danielnaab/knowledge-base-kit
 ```
 
 with a `flake.nix` that names no dependency:
 
 ```nix
 inputs.self.submodules = true;
-inputs.tuteur.url = "github:danielnaab/tuteur/v0.1.0";
+inputs.tuteur.url = "github:danielnaab/tuteur/v0.6.0";
 outputs = inputs: inputs.tuteur.lib.mkFlake { inherit inputs; };
 ```
 
