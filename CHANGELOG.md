@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## v3.0.2 - 2026-12-08
+
 ### Changed
 - **The kit's own flake is on nixos-26.05** (was nixos-25.05, past end of life). tuteur's nixpkgs follows it.
 - **The kit's Nix checks run on Python 3.11**, the version `.python-version` names and CI's python job runs (they
