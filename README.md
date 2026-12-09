@@ -122,11 +122,11 @@ How to configure and run them: [docs/tools.md](docs/tools.md). Each tool's behav
 
 ## Using this in your repository
 
-Take it as a pattern with [tuteur](https://github.com/danielnaab/tuteur) 0.1.0 or later: the kit becomes a git
-submodule in your patterns folder (`.patterns/`), at a release tag.
+Take it as a pattern with [tuteur](https://github.com/danielnaab/tuteur) 0.1.0 or later (the example pins v0.6.0): the
+kit becomes a git submodule in your patterns folder (`.patterns/`), at a release tag.
 
 ```bash
-nix run github:danielnaab/tuteur/v0.1.0 -- add https://github.com/danielnaab/knowledge-base-kit
+nix run github:danielnaab/tuteur/v0.6.0 -- add https://github.com/danielnaab/knowledge-base-kit
 ```
 
 Its [tuteur.nix](tuteur.nix) wires the checker into your flake with no code of yours: the tools `kb-lint`,
