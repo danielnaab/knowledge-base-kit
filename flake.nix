@@ -4,7 +4,7 @@
   # .patterns/living-specifications is a git submodule, a pattern (tuteur).
   inputs.self.submodules = true;
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     tuteur = { url = "github:danielnaab/tuteur/v0.3.0"; inputs.nixpkgs.follows = "nixpkgs"; };
   };
 
@@ -16,14 +16,31 @@
       # base's root), and checks.<system>.kb, the kit's own docs against its conventions.
       perSystem = { pkgs, lib, system, patterns, ... }:
         let
-          kit = consumer: import ./tuteur.nix { inherit pkgs lib system patterns consumer; pattern = self; };
+          # The Python CI's python job runs (.python-version); checks.python-version keeps the two in step.
+          python = pkgs.python311;
+          kit = consumer: import ./tuteur.nix { inherit pkgs lib system patterns consumer python; pattern = self; };
           own = kit self;
           app = drv: { type = "app"; program = lib.getExe drv; meta.description = drv.meta.description; };
         in
         {
           inherit (own) tools;
+          # nix develop: uv, ruff and the kit's tools on CI's Python; uv uses it and downloads none
+          devShells.default = pkgs.mkShell {
+            packages = [ python pkgs.uv pkgs.ruff ] ++ lib.attrValues own.tools;
+            env = { UV_PYTHON = lib.getExe python; UV_PYTHON_DOWNLOADS = "never"; };
+          };
           apps = lib.mapAttrs (_: app) own.tools;
           checks = own.checks // {
+            # .python-version (uv, CI) and the flake's Python name the same minor version
+            python-version =
+              let
+                pinned = lib.versions.majorMinor (lib.trim (builtins.readFile ./.python-version));
+                flake = lib.versions.majorMinor python.version;
+              in
+              pkgs.runCommand "python-version" { } (if pinned == flake then "touch $out" else ''
+                echo ".python-version names Python ${pinned}, the flake's Python is ${flake}: change both together" >&2
+                exit 1
+              '');
             # tuteur.nix's contract: the four tools, and a check only where there is a knowledge-base.yaml
             tuteur-nix =
               let bare = kit "${self}/src"; in  # a subpath of self, not a fresh store copy: valid under --no-build

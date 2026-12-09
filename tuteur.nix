@@ -10,12 +10,14 @@
 # checks: `kb` (checks.<system>.knowledge-base-kit-kb): check-links and kb-lint on the repo, when it has a
 #   knowledge-base.yaml at the top of its flake's source; none otherwise.
 # For a sibling pattern: patterns.knowledge-base-kit.src, the checker's Python sources (PYTHONPATH).
-{ pkgs, lib, pattern, consumer, ... }:
+# python: the interpreter the tools and check run on; default the consumer's pkgs.python3. The kit's own flake
+#   passes the Python its CI runs (.python-version).
+{ pkgs, lib, pattern, consumer, python ? pkgs.python3, ... }:
 let
   src = "${pattern}/src";
   tool = name: description: text: pkgs.writeShellApplication {
     inherit name;
-    runtimeInputs = [ pkgs.python3 ];
+    runtimeInputs = [ python ];
     text = ''
       export PYTHONPATH=${src} PYTHONDONTWRITEBYTECODE=1
       ${text}
@@ -40,7 +42,7 @@ in
   # A repo without a knowledge-base.yaml (or a flake in a subdirectory, whose source is that directory)
   # gets no check.
   checks = lib.optionalAttrs (builtins.pathExists "${consumer}/knowledge-base.yaml") {
-    kb = pkgs.runCommand "knowledge-base-kit-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+    kb = pkgs.runCommand "knowledge-base-kit-check" { nativeBuildInputs = [ python ]; } ''
       cd ${consumer}
       export PYTHONPATH=${src} PYTHONDONTWRITEBYTECODE=1
       # one command per line: under set -e, a failure left of `&&` would not stop the build
