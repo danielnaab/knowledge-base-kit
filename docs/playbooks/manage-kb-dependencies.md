@@ -13,14 +13,14 @@ Take it as a pattern: the dependency's repository, as a git submodule at a relea
 the folder `scions/`); in short, here with tuteur v0.6.0 (knowledge-base-kit needs 0.1.0 or later):
 
 ```bash
-nix run github:danielnaab/tuteur/v0.6.0 -- add https://github.com/danielnaab/knowledge-base-kit
+nix run github:danielnaab/tuteur/v0.6.1 -- add https://github.com/danielnaab/knowledge-base-kit
 ```
 
 with a `flake.nix` that names no dependency:
 
 ```nix
 inputs.self.submodules = true;
-inputs.tuteur.url = "github:danielnaab/tuteur/v0.6.0";
+inputs.tuteur.url = "github:danielnaab/tuteur/v0.6.1";
 outputs = inputs: inputs.tuteur.lib.mkFlake { inherit inputs; };
 ```
 
