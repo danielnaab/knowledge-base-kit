@@ -126,7 +126,7 @@ Take it as a pattern with [tuteur](https://github.com/danielnaab/tuteur) 0.1.0 o
 kit becomes a git submodule in your patterns folder (`.patterns/`), at a release tag.
 
 ```bash
-nix run github:danielnaab/tuteur/v0.6.0 -- add https://github.com/danielnaab/knowledge-base-kit
+nix run github:danielnaab/tuteur/v0.6.1 -- add https://github.com/danielnaab/knowledge-base-kit
 ```
 
 Its [tuteur.nix](tuteur.nix) wires the checker into your flake with no code of yours: the tools `kb-lint`,
