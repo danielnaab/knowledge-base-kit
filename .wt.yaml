@@ -1,0 +1,12 @@
+# `wt check` runs this (sh -c, in the worktree): the local equivalent of CI
+# (.github/workflows/ci.yml; CI runs `tuteur ci check`, its CI form).
+check: |
+  set -e
+  nix flake check
+  nix run .#tuteur -- check
+  uv sync --locked
+  uv run pytest
+  uv run ruff check src tests
+  uv run link-validator
+  uv run kb-linter
+  uv run backlink-scanner
