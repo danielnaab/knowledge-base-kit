@@ -42,10 +42,9 @@ Require:
 - Next: add metadata and generate indexes
 
 **Quality pain** (one type's documents keep falling short):
-- Threshold: 3+ corrections about the quality of one type's documents, or that type's rules spread over 3+
-  places (templates, policy sections, agent prompts, checks)
-- Minimal: write a guide for the type (see [Guides policy](../policies/guides.md)), and replace the copies with
-  links to it
+- Threshold: 3+ quality corrections on one type's documents, or its rules copied in 3+ places (templates, policy
+  sections, agent prompts, checks)
+- Minimal: write a guide for the type (see [Guides policy](../policies/guides.md)) and replace the copies with links
 - Next: generate the claims a script can check (see [Generated content](../policies/generated-content.md))
 
 ## Evolution moves (low to high cost)

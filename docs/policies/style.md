@@ -42,8 +42,7 @@ Based on [ASD-STE100](https://www.asd-ste100.org/) (Simplified Technical English
 
 Keep the types apart: a how-to links to the reference and the explanation instead of containing them.
 
-Beyond these four, a knowledge base has its own kinds of document, such as session records or READMEs. For one of
-those it may write a guide: what a good one looks like and how it stays current ([Guides policy](guides.md)).
+A knowledge base may also write a guide for one of its own document types ([Guides policy](guides.md)).
 
 Related:
 - [Linking policy](linking.md)
