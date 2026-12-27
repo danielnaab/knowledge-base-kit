@@ -42,6 +42,9 @@ Based on [ASD-STE100](https://www.asd-ste100.org/) (Simplified Technical English
 
 Keep the types apart: a how-to links to the reference and the explanation instead of containing them.
 
+A knowledge base may also write a guide for one of its own document types ([Guides policy](guides.md)).
+
 Related:
 - [Linking policy](linking.md)
 - [Provenance policy](provenance.md)
+- [Guides policy](guides.md)

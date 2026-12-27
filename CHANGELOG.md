@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Added
+- The [Guides policy](docs/policies/guides.md) describes how a knowledge base writes a guide for one of its own
+  document types. It covers the headings, the optional `applies-to` key, keep notes and how a guide changes. The kit
+  ships no guides for specific types.
+- The Evolve KB playbook has a quality-pain trigger and a guide move.
+
+The change is additive. It adds no required keys or checks, and consumers have nothing to do.
+
+### Changed
+- The Temporal layers policy lists "how-tos" (was "guides") in the durable layer, because "guide" now names the
+  new kind of page.
+
 ## v3.0.4 - 2026-12-11
 
 ### Changed
