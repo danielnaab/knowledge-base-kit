@@ -19,6 +19,7 @@ This system does **not** mandate document taxonomies. It standardizes:
 - **KB dependencies**: managing cross-repository knowledge relationships
 - **Evolution triggers**: evidence-based approach to adding complexity
 - **Generated content**: when and how to automate documentation
+- **Guides**: when and how to write down what a good document of one of your own types looks like
 - **Multi-agent coordination**: patterns for specialized agent collaboration
 
 ## Core Policies
@@ -39,6 +40,7 @@ For evolving and complex knowledge bases:
 
 - [Temporal layers](docs/policies/temporal-layers.md) - Organizing ephemeral, tracking, durable, raw, and historical knowledge
 - [Generated content](docs/policies/generated-content.md) - When to automate documentation
+- [Guides](docs/policies/guides.md) - What a good document of one of your types looks like, and how it stays current
 
 ## Organization Strategies
 

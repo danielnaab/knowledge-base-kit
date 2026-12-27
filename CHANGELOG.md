@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+- **A knowledge base may write a guide for one of its own document types**, saying what a good document of that
+  type looks like and how it stays current. The Evolve KB playbook gains a quality-pain trigger and a guide move;
+  the new [Guides policy](docs/policies/guides.md) gives a guide's headings, its optional `applies-to` key, keep
+  notes (`<!-- keep: … -->`) for rules that hold for one document only, and how a guide changes. The kit ships no
+  guides for specific types. Additive: no new required keys or checks, nothing for a consumer to do.
+
+### Changed
+- The Temporal layers policy lists "how-tos" (was "guides") in the durable layer, so that "guide" has one meaning.
+
 ## v3.0.4 - 2026-12-11
 
 ### Changed

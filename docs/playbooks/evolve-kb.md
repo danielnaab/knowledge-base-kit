@@ -41,15 +41,23 @@ Require:
 - Minimal: add tags to frontmatter
 - Next: add metadata and generate indexes
 
+**Quality pain** (one type's documents keep falling short):
+- Threshold: 3+ corrections about the quality of one type's documents, or that type's rules spread over 3+
+  places (templates, policy sections, agent prompts, checks)
+- Minimal: write a guide for the type (see [Guides policy](../policies/guides.md)), and replace the copies with
+  links to it
+- Next: generate the claims a script can check (see [Generated content](../policies/generated-content.md))
+
 ## Evolution moves (low to high cost)
 
 1. Entrypoints (<1hr, easy to reverse)
 2. Lifecycle markers (1-2hr, easy to reverse)
-3. Provenance on claims (2-4hr, easy to reverse)
-4. Navigation index (2-3hr, easy to reverse)
-5. Temporal layers (3-5hr, moderate to reverse)
-6. KB dependencies (4-6hr, moderate to reverse)
-7. Metadata + generated views (8-16hr, harder to reverse)
+3. Guide for one document type (1-3hr, easy to reverse)
+4. Provenance on claims (2-4hr, easy to reverse)
+5. Navigation index (2-3hr, easy to reverse)
+6. Temporal layers (3-5hr, moderate to reverse)
+7. KB dependencies (4-6hr, moderate to reverse)
+8. Metadata + generated views (8-16hr, harder to reverse)
 
 ## Decision framework
 
@@ -74,3 +82,4 @@ Related:
 - [Choose a strategy](choose-strategy.md)
 - [Temporal layers policy](../policies/temporal-layers.md)
 - [Generated content policy](../policies/generated-content.md)
+- [Guides policy](../policies/guides.md)
