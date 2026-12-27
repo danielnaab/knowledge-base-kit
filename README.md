@@ -74,7 +74,7 @@ Step-by-step guidance:
 
 ### For an evolving knowledge base
 
-1. Review [Evolution triggers](docs/playbooks/evolve-kb.md#evidence-based-evolution-triggers)
+1. Review [Evolution triggers](docs/playbooks/evolve-kb.md#pain-triggers)
 2. Add what you need based on observed pain
 3. Start with low-cost moves (entrypoints, lifecycle markers)
 4. Iterate based on evidence
