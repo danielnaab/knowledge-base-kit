@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## v3.1.0 - 2026-12-26
+
 ### Added
 - The [Guides policy](docs/policies/guides.md) describes how a knowledge base writes a guide for one of its own
   document types. It covers the headings, the optional `applies-to` key, keep notes and how a guide changes. The kit
